@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Account - Bank Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #a0aec0;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #718096;
+        }
+        
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f56565;
+        }
+        
+        .info-box {
+            background: #ebf8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #4299e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Create New Account</h1>
+            <p>Enter customer details to open an account</p>
+        </div>
+        
+        <div class="content">
+            <!-- Error Messages -->
+            <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+            
+            <div class="info-box">
+                <strong>ℹ️ Information:</strong> New accounts will be assigned a unique ID automatically. 
+                The initial balance must be $0 or more.
+            </div>
+            
+            <!-- Account Creation Form -->
+            <form th:action="@{/accounts/new}" th:object="${account}" method="post">
+                <div class="form-group">
+                    <label for="accountHolderName">👤 Account Holder Name *</label>
+                    <input type="text" id="accountHolderName" th:field="*{accountHolderName}" 
+                           placeholder="Enter full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="balance">💰 Initial Deposit Amount *</label>
+                    <input type="number" id="balance" th:field="*{balance}" 
+                           step="0.01" min="0" placeholder="0.00" required>
+                    <small style="color: #718096;">Minimum deposit: $0.00</small>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">✅ Create Account</button>
+                    <a href="/accounts" class="btn btn-secondary">← Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

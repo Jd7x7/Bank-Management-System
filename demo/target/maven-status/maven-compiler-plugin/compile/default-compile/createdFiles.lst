@@ -1,0 +1,5 @@
+com\bank\demo\service\AccountService.class
+com\bank\demo\controller\AccountController.class
+com\bank\demo\model\Account.class
+com\bank\demo\DemoApplication.class
+com\bank\demo\repository\AccountRepository.class
